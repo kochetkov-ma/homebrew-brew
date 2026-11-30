@@ -1,5 +1,7 @@
 # Brew tools Homebrew tap
 
+Homebrew formulas for [BrewPage](https://brewpage.app), free instant hosting for HTML, Markdown and files, and the other brew* tools.
+
 ## BrewPage MCP
 
 Install the MCP server for publishing and managing pages, built static sites, JSON, files and key-value stores:
@@ -34,3 +36,7 @@ Stdout carries only the link. The private management link and owner token go to 
 This tap installs the complete Brewdoc native bundle on macOS ARM64 and Linux x64/glibc.
 Use the channels listed as available in the [Brewdoc release](https://github.com/kochetkov-ma/brewdoc/releases).
 See [installation instructions](https://github.com/kochetkov-ma/brewdoc/blob/main/INSTALL.md) for supported platforms and lifecycle commands.
+
+---
+
+Also by the author: [Yasna](https://yasna.bot) — personal AI assistant for work and family: reminders, shopping, budget and plans in one chat on Telegram and MAX.
