@@ -1,0 +1,6 @@
+# Brew tools Homebrew tap
+
+Maintain installation recipes, not upstream application code. See the [README](README.md) for install commands and links to the upstream projects. Read only the relevant formula: [BrewDoc](Formula/brewdoc.rb), [BrewPage CLI](Formula/brewpage.rb) or [BrewPage MCP](Formula/brewpage-mcp.rb).
+
+- Verify syntax with `for f in Formula/*.rb; do ruby -c "$f" || exit 1; done`. For installed formulae, run the matching offline test, e.g. `brew test kochetkov-ma/brew/brewpage-mcp`.
+- For formula updates, verify source, version, checksum and supported platforms against the upstream release. Do not change formulae, install software or publish content during setup-only work.
