@@ -10,7 +10,7 @@ Install the MCP server for publishing and managing pages, built static sites, JS
 brew install kochetkov-ma/brew/brewpage-mcp
 ```
 
-Configure your MCP client to run `brewpage-mcp` with stdio transport. The formula builds each release from its checksummed source commit and locked npm dependencies.
+Most MCP clients can connect the hosted server `https://brewpage.app/mcp` with nothing to install. For a client that only starts local servers, configure it to run `brewpage-mcp` with stdio transport. The formula builds each release from its checksummed source commit and locked npm dependencies.
 
 ```sh
 brew test kochetkov-ma/brew/brewpage-mcp
