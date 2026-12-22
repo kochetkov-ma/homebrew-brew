@@ -1,0 +1,85 @@
+# Values of this review. An edit here changes no file: /brewcode:superreview-setup upgrade "<what changed>" does.
+@@ PROJECT_NAME
+homebrew-brew
+@@ ARBITER_AGENT
+general-purpose
+@@ SCOPE_AGENT
+task-tracker
+@@ TRACKER_LABEL
+GitHub pull requests of this repository and .claude/features board (read-only)
+@@ SPEC_LOCATION
+.claude/features/tasks/*/spec*.md, .claude/features/tasks/*/design.md
+@@ PLAN_LOCATION
+.claude/features/**
+@@ POLICY_LOCATION
+CLAUDE.md, AGENTS.md, .claude/rules/*.md, .claude/convention/*.md
+@@ TEAM_NOTE
+a push to main reaches everyone who installs from this tap, and there is no CI in between
+@@ PATHSPEC
+'Formula/*.rb' 'README.md' 'AGENTS.md'
+@@ BOARD_DIRS
+'.claude/features'
+@@ TASK_ID_RE
+(T|BUG|M|EPIC)-[A-Z0-9]+(-[A-Z0-9]+)*
+@@ FILE_GROUP_MAP
+| Group | Paths | Agent |
+|---|---|---|
+| BrewDoc formula | `Formula/brewdoc.rb` | `brewdoc-formula` |
+| Node formulae and tap documentation | `Formula/brewpage.rb`, `Formula/brewpage-mcp.rb`, `README.md` | `npm-formulae` |
+| Everything else | paths that no row above claims | DEGRADED -> Explore |
+@@ RULE_POINTER_TABLE
+| File | What it decides |
+|---|---|
+| `AGENTS.md` | purpose of the tap, required checks, what a formula update must verify, what setup-only work must not touch |
+| `CLAUDE.md` | sends the reader to `AGENTS.md` |
+| `.claude/convention/reference-patterns.md` | which formula to copy for which work, and the traps of install, livecheck and test blocks |
+| `.claude/convention/project-architecture.md` | where things live, that the BrewDoc formula is generated upstream, deviations that stay |
+| `.claude/convention/testing-conventions.md` | test conventions; no rows yet |
+| `.claude/rules/convention.md` | when to open which convention document |
+| `.claude/rules/semble-first.md` | which search tool answers which question |
+| `.claude/rules/tasks.md` | how task files may be changed |
+@@ FOCUS_TABLE
+| Rank | Focus |
+|---|---|
+| 1 | correctness |
+| 2 | architecture and borders |
+| 3 | reuse |
+| 4 | pinned versions |
+| 5 | business requirements |
+@@ SHARED_SURFACES_TABLE
+| Surface | Paths | Who depends on it |
+|---|---|---|
+| Published recipes: formula names, installed commands, versions, checksums | `Formula/*.rb` | everyone who runs `brew install kochetkov-ma/brew/<name>` |
+| BrewDoc formula as exact upstream render | `Formula/brewdoc.rb` | the Homebrew check of the `kochetkov-ma/brewdoc` release |
+| Install and client configuration instructions | `README.md` | users of the tap |
+@@ GATES
+gate syntax-brewdoc . ruby ruby -c Formula/brewdoc.rb
+gate syntax-brewpage . ruby ruby -c Formula/brewpage.rb
+gate syntax-brewpage-mcp . ruby ruby -c Formula/brewpage-mcp.rb
+gate style . brew brew style Formula/brewdoc.rb Formula/brewpage.rb Formula/brewpage-mcp.rb
+@@ PROJECT_INVARIANTS_TABLE
+| Invariant | This project | Drift signal |
+|---|---|---|
+| Planned scale | public Homebrew tap with three formulae (`README.md`, `Formula/`); number of users not stated in this project | `intent#scale`: code for more platforms, versions or load than the upstream release has, such as a macOS Intel branch in `Formula/brewdoc.rb` |
+| Testing policy | syntax check with `ruby -c`, then the offline `test do` block of the changed formula through `brew test` (`AGENTS.md`) | `intent#tests`: a test that needs the network, or a second test file next to the `test do` block |
+| Dependency policy | source, version, checksum and platforms are checked against the upstream release (`AGENTS.md`); the only `depends_on` packages are `node` in the two npm formulae | `intent#deps`: a new `depends_on` that the upstream release does not require |
+| File layout policy | one formula per file in `Formula/`, user documentation in `README.md`, agent instructions in `AGENTS.md` (`.claude/convention/project-architecture.md`) | `intent#files`: a helper library, script or second document for a recipe change |
+| Architecture stance | installation recipes only, no upstream application code (`AGENTS.md`); `Formula/brewdoc.rb` is rendered upstream (`.claude/convention/project-architecture.md`) | `intent#arch`: a patch of upstream code in a formula, or a hand edit of `Formula/brewdoc.rb` |
+@@ DRIFT_EXAMPLES_TABLE
+| Rule | Looks like here |
+|---|---|
+| `intent#scope` | a version bump of `Formula/brewpage-mcp.rb` that also rewrites its `install` method |
+| `intent#policy` | a formula changed, software installed or content published during setup-only work, which `AGENTS.md` forbids |
+| `intent#skip` | the `url` commit of `Formula/brewpage-mcp.rb` is new, the npm `livecheck` URL still names the old version |
+| `intent#arch` | a hand edit of `Formula/brewdoc.rb` instead of a change of the upstream template |
+| `intent#indirection` | a shared Ruby base class for the two Node formulae, whose `install` methods have little in common |
+| `intent#conflict` | a formula version number written into `README.md`, which commit 8b53675 took out on purpose |
+@@ EVIDENCE_COMMANDS_BASH
+```bash
+git diff --stat 'origin/main...HEAD'
+git log --format='%h %s' 'origin/main..HEAD'
+git status --short
+git diff --name-only --diff-filter=A 'origin/main...HEAD'
+git diff 'origin/main...HEAD' -- 'Formula'
+git grep -c 'test do' -- 'Formula'
+```
