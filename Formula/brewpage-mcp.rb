@@ -4,13 +4,13 @@ require "json"
 class BrewpageMcp < Formula
   desc "Publish pages, static sites, JSON and files through MCP"
   homepage "https://github.com/kochetkov-ma/brewpage-openapi/tree/main/mcp-server"
-  url "https://github.com/kochetkov-ma/brewpage-openapi/archive/2edba4980edf682392679bf20d2f25bb6d4e3f0a.tar.gz"
-  version "3.12.1"
-  sha256 "1def66faa174874bb1472f4710721253643fd9f2d40c7b8e6a2ce20068ca8612"
+  url "https://github.com/kochetkov-ma/brewpage-openapi/archive/1854c6697acef75a9678ac45c11cbcb8190f8af3.tar.gz"
+  version "3.12.2"
+  sha256 "760cad76c9a7d60d91f250a19aa8f83a7b8bda8cc015227c654c8f785629c202"
   license "MIT"
 
   livecheck do
-    url "https://registry.npmjs.org/brewpage-mcp/-/brewpage-mcp-3.12.1.tgz"
+    url "https://registry.npmjs.org/brewpage-mcp/-/brewpage-mcp-3.12.2.tgz"
     strategy :npm
   end
 
