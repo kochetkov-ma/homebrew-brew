@@ -1,17 +1,17 @@
-# Source: 93a47b31a73d83ff616b1c094d9ce52caae3e865
+# Source: 0966d21cc5489d516492c7ef96503bfeb5874e4c
 require "json"
 
 class Brewdoc < Formula
   desc "Deterministic document-to-Markdown conversion"
   homepage "https://github.com/kochetkov-ma/brewdoc"
   if OS.mac?
-    url "https://github.com/kochetkov-ma/brewdoc/releases/download/v0.11.1/brewdoc-0.11.1-macos-arm64.tar.gz"
-    sha256 "8b4101c567c88f9120962ef92d253a5f6199e028585c97fd71af29d15e545557"
+    url "https://github.com/kochetkov-ma/brewdoc/releases/download/v0.12.0/brewdoc-0.12.0-macos-arm64.tar.gz"
+    sha256 "05eaf2d5b892c1a1ebdfa4345a141a6a6f8e9e9841f8ef2f0ba30487d425fd5f"
   else
-    url "https://github.com/kochetkov-ma/brewdoc/releases/download/v0.11.1/brewdoc-0.11.1-linux-x64.tar.gz"
-    sha256 "5c23b4a3458fc9125d22e919393c4976b4904c1b472d5ca686397db280ef8351"
+    url "https://github.com/kochetkov-ma/brewdoc/releases/download/v0.12.0/brewdoc-0.12.0-linux-x64.tar.gz"
+    sha256 "6ed14501cf0c8b5de7016c7f99ae4fdd32b860c2573c5528df77b38702ca12fd"
   end
-  version "0.11.1"
+  version "0.12.0"
   license "MIT"
 
   on_macos do
@@ -34,8 +34,8 @@ class Brewdoc < Formula
     if OS.linux?
       glibc = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION").strip
       parsed = /\Aglibc (\d+)\.(\d+)\z/.match(glibc)
-      glibc_ok = parsed && (parsed.captures.map(&:to_i) <=> [2, 35]) >= 0
-      odie "Brewdoc requires system glibc 2.35 or newer" unless glibc_ok
+      glibc_ok = parsed && (parsed.captures.map(&:to_i) <=> [2, 28]) >= 0
+      odie "Brewdoc requires system glibc 2.28 or newer" unless glibc_ok
     end
     layout_ok = File.executable?("brewdoc") && File.directory?("_internal") &&
                 File.directory?("licenses") && File.file?("version.json")
