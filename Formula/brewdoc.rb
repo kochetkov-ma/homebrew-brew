@@ -1,17 +1,17 @@
-# Source: 18d2cb3271ebaba536e4d7512330430e02536b8f
+# Source: 93a47b31a73d83ff616b1c094d9ce52caae3e865
 require "json"
 
 class Brewdoc < Formula
   desc "Deterministic document-to-Markdown conversion"
   homepage "https://github.com/kochetkov-ma/brewdoc"
   if OS.mac?
-    url "https://github.com/kochetkov-ma/brewdoc/releases/download/v0.11.0/brewdoc-0.11.0-macos-arm64.tar.gz"
-    sha256 "97ca9ee4f46e265edf18ba7f7dcd46ea3e962dd1eee75e15016cea0084206a8c"
+    url "https://github.com/kochetkov-ma/brewdoc/releases/download/v0.11.1/brewdoc-0.11.1-macos-arm64.tar.gz"
+    sha256 "8b4101c567c88f9120962ef92d253a5f6199e028585c97fd71af29d15e545557"
   else
-    url "https://github.com/kochetkov-ma/brewdoc/releases/download/v0.11.0/brewdoc-0.11.0-linux-x64.tar.gz"
-    sha256 "36037572b2368ebcd3ab4e13b17726b1fb7d13eaaf185f8f27b701ff7243313c"
+    url "https://github.com/kochetkov-ma/brewdoc/releases/download/v0.11.1/brewdoc-0.11.1-linux-x64.tar.gz"
+    sha256 "5c23b4a3458fc9125d22e919393c4976b4904c1b472d5ca686397db280ef8351"
   end
-  version "0.11.0"
+  version "0.11.1"
   license "MIT"
 
   on_macos do
