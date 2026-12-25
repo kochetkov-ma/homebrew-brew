@@ -31,6 +31,8 @@ echo '# Hello' | brewpage -
 
 Stdout carries only the link. The private management link and owner token go to a receipts file readable only by you. Publications are unlisted unless you pass `--public`, and expire (`--ttl N` sets the days). `brew test kochetkov-ma/brew/brewpage` runs offline. The CLI is Apache-2.0; the hosted BrewPage service is proprietary. See [the CLI README](https://github.com/kochetkov-ma/brewpage-cli#readme).
 
+[brewpage-templates](https://github.com/kochetkov-ma/brewpage-templates) has the code of the 27 official templates, one HTML file each, such as games, forms, polls and planners that save what visitors enter.
+
 ## Brewdoc
 
 This tap installs the complete Brewdoc native bundle on macOS ARM64 and Linux x64/glibc.
