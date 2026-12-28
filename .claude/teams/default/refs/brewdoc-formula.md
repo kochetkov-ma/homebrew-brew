@@ -3,6 +3,7 @@ doc_type: llm
 version: "8.1.1"
 generated_by: "brewcode:teams-setup"
 last_updated: "2026-12-22"
+update_every: 7d
 ---
 # brewdoc-formula: template change and two-host check
 
