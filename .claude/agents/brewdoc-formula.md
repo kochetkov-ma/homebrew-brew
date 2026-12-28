@@ -1,5 +1,6 @@
 ---
 name: brewdoc-formula
+update_every: 10d
 description: "Owns Formula/brewdoc.rb: publishes a BrewDoc release in the tap and keeps the recipe identical to the upstream render. Triggers: bump brewdoc, publish BrewDoc release, brewdoc.rb, render_homebrew, 0.4.1 bootstrap, Homebrew consumer check."
 model: inherit
 maxTurns: 80

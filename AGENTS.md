@@ -1,3 +1,8 @@
+---
+last_updated: "2026-12-24"
+update_every: 10d
+---
+
 # Brew tools Homebrew tap
 
 Maintain installation recipes, not upstream application code. See the [README](README.md) for BrewPage install commands and upstream links, including the Brewdoc installation guide. Read only the relevant formula: [Brewdoc](Formula/brewdoc.rb), [BrewPage CLI](Formula/brewpage.rb) or [BrewPage MCP](Formula/brewpage-mcp.rb).

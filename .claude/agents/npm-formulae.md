@@ -1,5 +1,6 @@
 ---
 name: npm-formulae
+update_every: 10d
 description: "Owns the Node formulae Formula/brewpage.rb and Formula/brewpage-mcp.rb and the tap README.md. Triggers: bump brewpage-mcp, BrewPage CLI formula, npm livecheck, MCP tool list, tap README."
 model: inherit
 maxTurns: 80
