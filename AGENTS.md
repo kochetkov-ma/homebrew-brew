@@ -10,3 +10,4 @@ Maintain installation recipes, not upstream application code. See the [README](R
 - Verify syntax with `for f in Formula/*.rb; do ruby -c "$f" || exit 1; done`. For installed formulae, run the matching offline test, e.g. `brew test kochetkov-ma/brew/brewpage-mcp`.
 - For formula updates, verify source, version, checksum and supported platforms against the upstream release. For BrewPage MCP, verify that the pinned source commit and npm livecheck version match the same release.
 - Do not change formulae, install software or publish content during setup-only work.
+- Before creating or editing an agent, skill, rule, instruction file or file with `update_every`, read `.claude/freshness.md` once per session and follow it.
